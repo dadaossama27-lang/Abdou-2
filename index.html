@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دعوة زفاف عبد الله — عائلة زرڨون</title>
+  <style>
+    :root {
+      --bg-dark: #140d10;
+      --bg-maroon: #36131d;
+      --gold: #d8b26e;
+      --gold-soft: #f2dfb6;
+      --text: #fbf6ee;
+      --muted: rgba(251, 246, 238, 0.78);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100dvh;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      color: var(--text);
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(216, 178, 110, 0.16), transparent 48%),
+        radial-gradient(circle at 85% 80%, rgba(110, 29, 49, 0.45), transparent 55%),
+        linear-gradient(160deg, var(--bg-dark) 0%, var(--bg-maroon) 55%, #1b0b10 100%);
+      background-attachment: fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 28px 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 540px;
+      background: rgba(20, 12, 15, 0.78);
+      border: 1px solid rgba(216, 178, 110, 0.35);
+      border-radius: 24px;
+      padding: 28px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 0.95rem;
+      letter-spacing: 0.4px;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      color: var(--gold-soft);
+      font-weight: 700;
+    }
+
+    .time-note {
+      font-size: 1.05rem;
+      color: var(--text);
+      background: rgba(216, 178, 110, 0.1);
+      border: 1px solid rgba(216, 178, 110, 0.25);
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .unit {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(216, 178, 110, 0.28);
+      border-radius: 14px;
+      padding: 12px 6px;
+    }
+
+    .unit strong {
+      display: block;
+      font-size: clamp(1.25rem, 4vw, 1.7rem);
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .unit span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .poster {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(216, 178, 110, 0.3);
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .poster img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .note {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #1c1114;
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+      box-shadow: 0 10px 24px rgba(216, 178, 110, 0.25);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">عائلة زرڨون تدعوكم لمشاركتها فرحتها</p>
+    <h1>دعوة زفاف عبد الله</h1>
+    <p class="time-note">السبت 24 أفريل 2027 — وذلك <strong>بعد صلاة المغرب</strong></p>
+
+    <section class="countdown" aria-label="العد التنازلي">
+      <div class="unit"><strong id="days">—</strong><span>أيام</span></div>
+      <div class="unit"><strong id="hours">—</strong><span>ساعات</span></div>
+      <div class="unit"><strong id="minutes">—</strong><span>دقائق</span></div>
+      <div class="unit"><strong id="seconds">—</strong><span>ثوانٍ</span></div>
+    </section>
+
+    <figure class="poster">
+      <!-- الصق هنا رابط الصورة أو قيمة data:image/webp;base64,... من ملفك الأصلي -->
+      <img src="" alt="بطاقة دعوة زفاف عبد الله" />
+    </figure>
+
+    <p class="note">حضوركم يسعدنا ويزيد فرحتنا اكتمالاً.</p>
+
+    <div class="actions">
+      <a
+        class="btn"
+        href="https://maps.google.com/?q="
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        موقع الحفل على الخريطة
+      </a>
+    </div>
+  </main>
+
+  <script>
+    // موعد البدء التقريبي بعد صلاة المغرب (19:00 بتوقيت الجزائر)
+    const targetDate = new Date("2027-04-24T19:00:00+01:00").getTime();
+
+    const els = {
+      days: document.getElementById("days"),
+      hours: document.getElementById("hours"),
+      minutes: document.getElementById("minutes"),
+      seconds: document.getElementById("seconds"),
+    };
+
+    function updateCountdown() {
+      const diff = targetDate - Date.now();
+      if (diff <= 0) {
+        els.days.textContent = "0";
+        els.hours.textContent = "00";
+        els.minutes.textContent = "00";
+        els.seconds.textContent = "00";
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      els.days.textContent = String(d);
+      els.hours.textContent = String(h).padStart(2, "0");
+      els.minutes.textContent = String(m).padStart(2, "0");
+      els.seconds.textContent = String(s).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
