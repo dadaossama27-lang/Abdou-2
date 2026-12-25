@@ -3,19 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>دعوة عامة - حفل زفاف عبد الله</title>
+  <title>دعوة زفاف - عائلة زرقون</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --crimson: #7a0c12;
-      --crimson-dark: #4f0509;
-      --gold-light: #fff3b0;
-      --gold: #d4a437;
-      --gold-dark: #8d6314;
-      --cream: #fdf8ea;
-      --ink: #1b1512;
+      --crimson: #7c0d14;
+      --crimson-dark: #4b0509;
+      --gold: #d4a64a;
+      --gold-light: #f6e29c;
+      --cream: #fff9ec;
+      --ink: #2b140d;
     }
 
     * {
@@ -30,140 +29,395 @@
       justify-content: center;
       align-items: center;
       padding: 20px;
-      background:
-        radial-gradient(circle at 20% 15%, rgba(255, 224, 130, 0.25), transparent 45%),
-        radial-gradient(circle at 80% 85%, rgba(122, 12, 18, 0.2), transparent 50%),
-        #2b1d0e;
+      background: radial-gradient(circle at top, #3b2615, #140c07 75%);
       font-family: 'Cairo', sans-serif;
+      color: var(--ink);
     }
 
     .card {
       position: relative;
       width: 100%;
-      max-width: 540px;
-      border-radius: 26px;
-      padding: 18px;
-      background: linear-gradient(145deg, #fff0b8, #d4a437 35%, #7b5211 70%, #f7d774);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      overflow: hidden;
-    }
-
-    .card-inner {
-      position: relative;
-      border-radius: 20px;
-      padding: 24px 18px 28px;
+      max-width: 520px;
       background:
-        radial-gradient(circle at 20% 12%, rgba(255, 236, 179, 0.85), transparent 36%),
-        radial-gradient(circle at 85% 22%, rgba(255, 213, 102, 0.45), transparent 32%),
-        linear-gradient(180deg, #fffdf6 0%, #f9f0d5 55%, #f2e2b8 100%);
-      border: 3px solid var(--gold-dark);
+        radial-gradient(circle at 18% 12%, rgba(255, 226, 150, 0.45), transparent 36%),
+        linear-gradient(180deg, #fffdf7 0%, #f7ebd2 55%, #efe0be 100%);
+      border-radius: 26px;
+      padding: 34px 22px 32px;
+      border: 5px solid var(--gold);
+      box-shadow:
+        0 0 0 3px var(--crimson),
+        0 24px 60px rgba(0, 0, 0, 0.65),
+        inset 0 0 36px rgba(212, 166, 74, 0.35);
       overflow: hidden;
+      text-align: center;
     }
 
-    /* زخارف أركان ذهبية بسيطة */
+    /* زخارف الزوايا SVG */
     .corner {
       position: absolute;
       width: 78px;
       height: 78px;
-      border: 4px solid var(--gold);
       pointer-events: none;
-      opacity: 0.85;
+      opacity: 0.92;
+      z-index: 1;
     }
-    .corner.tl { top: 8px; right: 8px; border-left: none; border-bottom: none; border-top-right-radius: 22px; }
-    .corner.tr { top: 8px; left: 8px; border-right: none; border-bottom: none; border-top-left-radius: 22px; }
-    .corner.bl { bottom: 8px; right: 8px; border-left: none; border-top: none; border-bottom-right-radius: 22px; }
-    .corner.br { bottom: 8px; left: 8px; border-right: none; border-top: none; border-bottom-left-radius: 22px; }
+    .corner.tl { top: 6px; left: 6px; }
+    .corner.tr { top: 6px; right: 6px; transform: scaleX(-1); }
+    .corner.bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+    .corner.br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
 
-    .ribbon {
+    /* ورود زخرفية في الأسفل */
+    .floral-decor {
+      position: absolute;
+      bottom: -8px;
+      left: -6px;
+      width: 120px;
+      height: 120px;
+      pointer-events: none;
+      opacity: 0.9;
+      z-index: 0;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .pill {
       display: inline-block;
-      background: linear-gradient(180deg, var(--crimson), var(--crimson-dark));
+      background: linear-gradient(135deg, var(--crimson-dark), var(--crimson));
       color: var(--gold-light);
-      border: 2.5px solid var(--gold);
+      border: 2px solid var(--gold);
       border-radius: 999px;
-      padding: 6px 24px;
-      font-weight: 800;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+      padding: 6px 22px;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
 
-    .center { text-align: center; }
-
-    .basmala {
+    .verse {
+      margin-top: 14px;
       font-family: 'Amiri', serif;
-      font-size: clamp(1.1rem, 3.8vw, 1.5rem);
-      margin-bottom: 10px;
+      font-size: clamp(1.05rem, 3.2vw, 1.35rem);
+      line-height: 1.75;
+      color: #2c160b;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
     }
 
-    .ayah {
-      font-family: 'Amiri', serif;
-      font-size: clamp(1.05rem, 3.6vw, 1.38rem);
-      color: var(--ink);
-      line-height: 1.7;
-      margin: 6px 0 12px;
+    .divider {
+      width: 180px;
+      height: 20px;
+      margin: 8px auto 4px;
+      display: block;
     }
 
     .main-title {
       font-family: 'Aref Ruqaa', serif;
-      font-size: clamp(3rem, 12vw, 4.6rem);
-      line-height: 1.1;
-      color: var(--crimson);
-      text-shadow:
-        0 3px 0 var(--gold-light),
-        0 6px 14px rgba(122, 12, 18, 0.35);
-      margin: 6px 0 16px;
+      font-size: clamp(3rem, 11vw, 4.4rem);
+      line-height: 1.15;
+      margin: 4px 0 10px;
+      background: linear-gradient(180deg, #c91824 0%, #6d070e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 0 var(--gold-light)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
     }
 
-    .intro-line {
-      font-size: clamp(1.05rem, 3.6vw, 1.35rem);
+    .banner {
+      background: linear-gradient(90deg, var(--crimson-dark), var(--crimson), var(--crimson-dark));
+      color: var(--gold-light);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 8px 16px;
       font-weight: 800;
-      color: var(--ink);
-      margin-top: 10px;
+      font-size: clamp(1rem, 3.5vw, 1.25rem);
+      margin: 10px auto;
+      box-shadow: 0 5px 14px rgba(75, 5, 9, 0.35);
     }
 
-    .name-banner {
-      margin: 10px auto 12px;
-      padding: 8px 20px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, var(--crimson), var(--crimson-dark));
-      border: 3px solid var(--gold);
-      color: #fff;
-      font-size: clamp(1.2rem, 4.5vw, 1.75rem);
-      font-weight: 900;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    .subtitle {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin: 8px 0;
+      color: var(--ink);
     }
 
     .groom-box {
-      margin: 10px auto 12px;
-      padding: 6px 26px;
-      border-radius: 999px;
       background: var(--cream);
-      border: 3px solid var(--gold);
-      color: var(--crimson);
+      border: 2.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 8px 18px;
+      margin: 8px auto 12px;
       font-family: 'Aref Ruqaa', serif;
-      font-size: clamp(2.1rem, 8vw, 3.1rem);
-      line-height: 1.2;
-      box-shadow: inset 0 0 0 2px rgba(141, 99, 20, 0.35);
+      font-size: clamp(2rem, 8vw, 2.9rem);
+      color: var(--crimson);
+      box-shadow: inset 0 0 12px rgba(212, 166, 74, 0.25);
     }
 
     .date-row {
       display: grid;
-      grid-template-columns: 1fr 1.1fr 0.75fr;
-      gap: 8px;
-      align-items: stretch;
-      margin: 10px 0;
+      grid-template-columns: 1fr 1.1fr 0.85fr;
+      gap: 10px;
+      margin: 10px 0 12px;
     }
 
     .date-cell {
       background: var(--cream);
       border: 2.5px solid var(--gold);
-      border-radius: 18px;
-      padding: 6px 10px;
+      border-radius: 16px;
+      padding: 8px 10px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
+      font-weight: 800;
       color: var(--crimson);
-      font-weight: 900;
     }
 
-    .date-cell .month { font-size: 1rem; line-height: 1.15; }
-    .date
+    .date-cell .big-num {
+      font-size: clamp(1.9rem, 7vw, 2.6rem);
+      line-height: 1.1;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+
+    .time-box {
+      background: linear-gradient(180deg, var(--crimson), var(--crimson-dark));
+      color: var(--gold-light);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 8px 4px;
+    }
+
+    .time-box .val {
+      display: block;
+      font-size: clamp(1.35rem, 5vw, 1.85rem);
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .time-box .lbl {
+      font-size: 0.82rem;
+      color: #fff3d1;
+    }
+
+    .venue {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: clamp(1.1rem, 3.8vw, 1.35rem);
+      line-height: 1.5;
+      margin: 10px 0 12px;
+    }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: linear-gradient(90deg, var(--crimson-dark), var(--crimson));
+      color: #fff;
+      border: 2px solid var(--gold);
+      border-radius: 999px;
+      padding: 10px 24px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .map-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    .closing {
+      margin-top: 14px;
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    .footer-box {
+      margin-top: 16px;
+      background: linear-gradient(135deg, var(--crimson-dark), var(--crimson));
+      color: var(--gold-light);
+      border: 2.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 12px 16px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <!-- تعريف زخرفة الزاوية SVG لاستخدامها 4 مرات -->
+    <svg width="0" height="0" style="position:absolute;">
+      <defs>
+        <g id="corner-ornament">
+          <path d="M4,4 L54,4 C34,12 22,20 14,34 C10,42 8,50 4,62 Z" fill="none" stroke="#c8922e" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M12,12 C28,12 40,8 50,16 C36,20 26,28 20,44 C14,34 12,24 12,12 Z" fill="#d4a64a" opacity="0.28"/>
+          <path d="M4,26 C18,22 28,14 34,4" fill="none" stroke="#7c0d14" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="14" cy="14" r="3.5" fill="#7c0d14"/>
+          <circle cx="28" cy="10" r="2" fill="#d4a64a"/>
+          <circle cx="10" cy="28" r="2" fill="#d4a64a"/>
+        </g>
+      </defs>
+    </svg>
+
+    <svg class="corner tl" viewBox="0 0 64 64"><use href="#corner-ornament"/></svg>
+    <svg class="corner tr" viewBox="0 0 64 64"><use href="#corner-ornament"/></svg>
+    <svg class="corner bl" viewBox="0 0 64 64"><use href="#corner-ornament"/></svg>
+    <svg class="corner br" viewBox="0 0 64 64"><use href="#corner-ornament"/></svg>
+
+    <!-- باقة ورود SVG في الزاوية السفلية -->
+    <svg class="floral-decor" viewBox="0 0 120 120" aria-hidden="true">
+      <g opacity="0.85">
+        <path d="M10,115 Q25,70 55,60 Q40,95 10,115 Z" fill="#4f6b32"/>
+        <path d="M18,118 Q55,85 88,92 Q50,112 18,118 Z" fill="#3a5223"/>
+        <circle cx="34" cy="86" r="18" fill="#8e1119"/>
+        <circle cx="34" cy="86" r="12" fill="#b31b24"/>
+        <circle cx="34" cy="86" r="6" fill="#5e070c"/>
+        <circle cx="62" cy="98" r="13" fill="#f3e2be" stroke="#d4a64a" stroke-width="1.5"/>
+        <circle cx="62" cy="98" r="6" fill="#e5c88f"/>
+        <circle cx="22" cy="60" r="10" fill="#a8141e"/>
+        <circle cx="22" cy="60" r="4" fill="#5e070c"/>
+      </g>
+    </svg>
+
+    <div class="content">
+      <div class="pill">بسم الله الرحمن الرحيم</div>
+
+      <p class="verse">
+        ﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾
+      </p>
+
+      <!-- فاصل زخرفي SVG -->
+      <svg class="divider" viewBox="0 0 180 20" aria-hidden="true">
+        <path d="M10,10 L72,10 M108,10 L170,10" stroke="#c8922e" stroke-width="2" stroke-linecap="round"/>
+        <path d="M90,2 L100,10 L90,18 L80,10 Z" fill="#7c0d14" stroke="#d4a64a" stroke-width="1.8"/>
+        <circle cx="72" cy="10" r="2.5" fill="#d4a64a"/>
+        <circle cx="108" cy="10" r="2.5" fill="#d4a64a"/>
+      </svg>
+
+      <h1 class="main-title">دعوة عامة</h1>
+
+      <div class="banner">بقلوب يملؤها الفرح والسرور</div>
+
+      <p class="subtitle">نتشرف عائلة</p>
+      <div class="banner">زرقون يحيى ابن الحاج عبد الله.</div>
+
+      <p class="subtitle">بدعوتكم لحضور حفل زفاف ابنهم</p>
+      <div class="groom-box">عبد الله</div>
+
+      <p class="subtitle">وذلك يوم السبت</p>
+
+      <div class="date-row">
+        <div class="date-cell">
+          <span>أفريل</span>
+          <span>2027</span>
+        </div>
+        <div class="date-cell">
+          <span class="big-num">24</span>
+        </div>
+        <div class="date-cell" aria-label="تقويم">
+          <!-- أيقونة تقويم SVG -->
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#7c0d14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="3" fill="#fff9ec" stroke="#d4a64a" stroke-width="2"/>
+            <path d="M3 10h18" stroke="#7c0d14"/>
+            <path d="M8 2v4M16 2v4" stroke="#7c0d14"/>
+            <circle cx="8" cy="14" r="1" fill="#7c0d14" stroke="none"/>
+            <circle cx="12" cy="14" r="1" fill="#7c0d14" stroke="none"/>
+            <circle cx="16" cy="14" r="1" fill="#7c0d14" stroke="none"/>
+            <circle cx="8" cy="18" r="1" fill="#7c0d14" stroke="none"/>
+            <circle cx="12" cy="18" r="1" fill="#7c0d14" stroke="none"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="banner">بعد صلاة المغرب</div>
+
+      <section class="countdown" aria-label="العد التنازلي">
+        <div class="time-box">
+          <span class="val" id="days">120</span>
+          <span class="lbl">الأيام</span>
+        </div>
+        <div class="time-box">
+          <span class="val" id="hours">04</span>
+          <span class="lbl">الساعات</span>
+        </div>
+        <div class="time-box">
+          <span class="val" id="minutes">04</span>
+          <span class="lbl">الدقائق</span>
+        </div>
+        <div class="time-box">
+          <span class="val" id="seconds">06</span>
+          <span class="lbl">الثواني</span>
+        </div>
+      </section>
+
+      <p class="venue">
+        <!-- أيقونة موقع SVG -->
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2C7.86 2 4.5 5.36 4.5 9.5c0 5.25 7.5 12.5 7.5 12.5s7.5-7.25 7.5-12.5C19.5 5.36 16.14 2 12 2z" fill="#7c0d14" stroke="#d4a64a" stroke-width="1.5"/>
+          <circle cx="12" cy="9.5" r="3" fill="#fff9ec"/>
+        </svg>
+        <span>مركب الشيخ اطفيش،<br />العاليا — الجزائر</span>
+      </p>
+
+      <a
+        class="map-btn"
+        href="https://www.google.com/maps/search/?api=1&query=مركب+الشيخ+اطفيش+العاليا+الجزائر"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f6e29c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        <span>عرض الموقع على خرائط Google</span>
+      </a>
+
+      <p class="closing">
+        حضوركم يشرفنا ويزيد أفراحنا بهجة وسرورا<br />
+        ونسأل الله أن يديم المحبة والمودة بين الجميع
+      </p>
+
+      <div class="footer-box">
+        ولكم خالص الشكر والتقدير<br />
+        عائلة زرقون
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const targetDate = new Date("2027-04-24T19:30:00+01:00").getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, targetDate - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = String(days).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
