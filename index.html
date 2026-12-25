@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>دعوة زفاف عبد الله — عائلة زرڨون</title>
+  <title>دعوة زفاف كنزة وعبدو — عائلة بن عيبوش</title>
   <style>
     :root {
       --bg-dark: #140d10;
@@ -76,6 +76,7 @@
       border: 1px solid rgba(216, 178, 110, 0.25);
       border-radius: 14px;
       padding: 10px 14px;
+      line-height: 1.7;
     }
 
     .countdown {
@@ -154,9 +155,12 @@
 </head>
 <body>
   <main class="card">
-    <p class="eyebrow">عائلة زرڨون تدعوكم لمشاركتها فرحتها</p>
-    <h1>دعوة زفاف عبد الله</h1>
-    <p class="time-note">السبت 24 أفريل 2027 — وذلك <strong>بعد صلاة المغرب</strong></p>
+    <p class="eyebrow">عائلة بن عيبوش تدعوكم لمشاركتها فرحتها</p>
+    <h1>دعوة زفاف كنزة وعبدو</h1>
+    <p class="time-note">
+      الخميس 22 أفريل 2027 — قاعة الحفلات آنيا ميزو، الرغاية<br />
+      الاستقبال: <strong>15:00</strong> — وصول العروس: <strong>16:00</strong>
+    </p>
 
     <section class="countdown" aria-label="العد التنازلي">
       <div class="unit"><strong id="days">—</strong><span>أيام</span></div>
@@ -166,8 +170,8 @@
     </section>
 
     <figure class="poster">
-      <!-- الصق هنا رابط الصورة أو قيمة data:image/webp;base64,... من ملفك الأصلي -->
-      <img src="" alt="بطاقة دعوة زفاف عبد الله" />
+      <!-- ضع هنا رابط الصورة أو قيمة data:image/webp;base64,... الخاصة ببطاقة الدعوة -->
+      <img src="" alt="بطاقة دعوة زفاف كنزة وعبدو" />
     </figure>
 
     <p class="note">حضوركم يسعدنا ويزيد فرحتنا اكتمالاً.</p>
@@ -175,18 +179,18 @@
     <div class="actions">
       <a
         class="btn"
-        href="https://maps.google.com/?q="
+        href="https://maps.google.com/?q=Salle+des+fetes+Anya+Mizou+Reghaia+Algeria"
         target="_blank"
         rel="noopener noreferrer"
       >
-        موقع الحفل على الخريطة
+        موقع الحفل على الخريطة (آنيا ميزو — الرغاية)
       </a>
     </div>
   </main>
 
   <script>
-    // موعد البدء التقريبي بعد صلاة المغرب (19:00 بتوقيت الجزائر)
-    const targetDate = new Date("2027-04-24T19:00:00+01:00").getTime();
+    // موعد استقبال الضيوف: الخميس 22 أفريل 2027 الساعة 15:00 بتوقيت الجزائر
+    const targetDate = new Date("2027-04-22T15:00:00+01:00").getTime();
 
     const els = {
       days: document.getElementById("days"),
