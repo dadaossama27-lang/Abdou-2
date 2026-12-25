@@ -1,229 +1,169 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>دعوة عامة | عائلة زرفون</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;900&family=Reem+Kufi:wght@400;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --gold:#d4af37; --gold-l:#f5d76e; --gold-d:#8a6d1f;
-    --red:#8e0b0b; --red-d:#5f0505; --cream:#fdf6e3;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{
-    font-family:'Cairo',sans-serif;
-    background:#120c05 url('assets/bg.jpg') center/cover fixed no-repeat;
-    min-height:100vh; display:flex; justify-content:center;
-    padding:26px 12px; color:#fff;
-  }
-  /* ---------- card / frame ---------- */
-  .card{
-    position:relative; width:100%; max-width:600px;
-    border:3px solid var(--gold); border-radius:6px;
-    box-shadow:0 0 0 2px #3a2a08, 0 0 0 5px var(--gold), 0 0 45px rgba(212,175,55,.35);
-    background:linear-gradient(180deg, rgba(20,12,4,.55), rgba(20,12,4,.72));
-    padding:34px 30px 40px; overflow:hidden;
-    text-align:center;
-  }
-  .corner{position:absolute; width:110px; pointer-events:none; z-index:3}
-  .corner.tl{top:0; left:0}
-  .corner.tr{top:0; right:0}
-  .corner.bl{bottom:0; left:0}
-  .corner.br{bottom:0; right:0}
-
-  .gold-text{
-    background:linear-gradient(180deg,#fff3c4 0%,#f5d76e 30%,#b8860b 55%,#f8e08e 80%,#8a6d1f 100%);
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-    filter:drop-shadow(0 2px 2px rgba(0,0,0,.6));
-  }
-
-  /* ---------- content ---------- */
-  .bism{font-family:'Amiri',serif; font-weight:700; font-size:1.35rem; letter-spacing:.5px}
-  .verse{
-    font-family:'Amiri',serif; font-size:1.02rem; line-height:2;
-    color:#ffe9a8; margin:14px auto 4px; max-width:430px;
-    text-shadow:0 1px 3px #000;
-  }
-  .divider{width:230px; margin:6px auto 0; opacity:.95}
-
-  .title-img{width:min(100%,430px); margin:8px auto 0; display:block;
-    filter:drop-shadow(0 6px 12px rgba(0,0,0,.55))}
-
-  .banner{
-    display:inline-block; position:relative;
-    background:linear-gradient(180deg,#a50f0f,#6d0606);
-    border:2px solid var(--gold); border-radius:14px;
-    padding:9px 26px; margin:14px auto 4px;
-    font-family:'Aref Ruqaa',serif; font-size:1.15rem; color:#ffe9a8;
-    box-shadow:0 0 0 3px #2c1c04, 0 5px 14px rgba(0,0,0,.5), inset 0 0 18px rgba(0,0,0,.45);
-    text-shadow:0 1px 2px #000;
-  }
-  .line{font-family:'Aref Ruqaa',serif; font-size:1.25rem; color:#fff8e1; margin:8px 0 2px; text-shadow:0 2px 4px #000}
-  .line.small{font-size:1.05rem}
-
-  .name-img{width:min(78%,330px); display:block; margin:10px auto 2px;
-    filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
-
-  /* date box */
-  .date-box{
-    display:flex; align-items:center; justify-content:space-between;
-    background:var(--cream); border:3px solid var(--gold); border-radius:16px;
-    box-shadow:0 0 0 2px #3a2a08, 0 6px 16px rgba(0,0,0,.5);
-    padding:8px 18px; max-width:400px; margin:14px auto 4px; color:#222;
-  }
-  .date-box .m{font-family:'Cairo'; font-weight:900; font-size:1.25rem; line-height:1.25; color:#1c1c1c}
-  .date-box .d{
-    font-family:'Cairo'; font-weight:900; font-size:3rem; color:var(--red);
-    text-shadow:0 1px 0 #f5c1c1; line-height:1;
-  }
-  .date-box img{width:52px; height:52px; object-fit:contain}
-
-  /* countdown */
-  .countdown{display:flex; gap:8px; justify-content:center; margin:16px auto 6px; flex-wrap:wrap}
-  .cd{
-    min-width:72px; padding:10px 6px 6px;
-    background:linear-gradient(180deg,#a50f0f,#640505);
-    border:2px solid var(--gold); border-radius:12px;
-    box-shadow:0 0 0 2px #2c1c04, inset 0 0 14px rgba(0,0,0,.4);
-  }
-  .cd b{display:block; font-size:1.7rem; font-weight:900; color:#ffe9a8; line-height:1}
-  .cd span{font-size:.8rem; color:#ffd9d9}
-
-  /* location */
-  .loc{display:flex; align-items:center; justify-content:center; gap:8px; margin:14px 0 4px}
-  .loc img{width:34px; height:34px}
-  .loc p{font-family:'Aref Ruqaa',serif; font-size:1.2rem; color:#fff8e1; text-shadow:0 2px 4px #000; line-height:1.6}
-
-  .maps-btn{
-    display:inline-flex; align-items:center; gap:10px;
-    background:linear-gradient(180deg,#a50f0f,#640505);
-    border:2px solid var(--gold); border-radius:40px;
-    padding:9px 26px; margin:8px 0 4px;
-    color:#ffe9a8; font-family:'Cairo'; font-weight:700; font-size:1rem;
-    text-decoration:none; box-shadow:0 0 0 2px #2c1c04, 0 5px 14px rgba(0,0,0,.5);
-    transition:transform .15s ease, box-shadow .15s ease;
-  }
-  .maps-btn:hover{transform:translateY(-2px); box-shadow:0 0 0 2px #2c1c04, 0 8px 20px rgba(212,175,55,.35)}
-  .maps-btn img{width:26px; height:26px; border-radius:50%}
-
-  .thanks{font-size:.98rem; line-height:1.9; color:#ffefc4; max-width:420px; margin:14px auto 6px; text-shadow:0 1px 3px #000}
-
-  .footer{
-    margin-top:16px; padding:12px 20px;
-    background:linear-gradient(180deg,#a50f0f,#640505);
-    border:2px solid var(--gold); border-radius:14px;
-    box-shadow:0 0 0 2px #2c1c04, inset 0 0 18px rgba(0,0,0,.45);
-    font-family:'Aref Ruqaa',serif; color:#ffe9a8; font-size:1.1rem; line-height:1.9;
-    text-shadow:0 1px 2px #000;
-  }
-  .footer b{font-size:1.3rem}
-
-  /* man figure */
-  .man{position:absolute; left:-8px; bottom:0; width:335px; z-index:1; pointer-events:none;
-    filter:drop-shadow(0 0 18px rgba(0,0,0,.45))}
-  .content{position:relative; z-index:2}
-
-  @media (max-width:640px){
-    .man{width:240px; opacity:.92}
-    .corner{width:78px}
-    .card{padding:26px 16px 34px}
-  }
-  @media (max-width:430px){
-    .man{display:none}
-    .date-box .d{font-size:2.4rem}
-  }
-</style>
-</head>
-<body>
-
-<div class="card">
-  <img class="corner tl" src="assets/corner-tl.png" alt="">
-  <img class="corner tr" src="assets/corner-tr.png" alt="">
-  <img class="corner bl" src="assets/corner-bl.png" alt="">
-  <img class="corner br" src="assets/corner-br.png" alt="">
-  <img class="man" src="assets/man.png" alt="">
-
-  <div class="content">
-    <p class="bism gold-text">بسم الله الرحمن الرحيم</p>
-
-    <p class="verse">﴿ ومن آياته أن خلق لكم من أنفسكم أزواجاً لتسكنوا إليها وجعل بينكم مودة ورحمة ﴾</p>
-    <svg class="divider" viewBox="0 0 230 14" fill="none">
-      <path d="M0 7 H95 M135 7 H230" stroke="#d4af37" stroke-width="1.4"/>
-      <path d="M115 1 L122 7 L115 13 L108 7 Z" fill="#d4af37"/>
-      <circle cx="100" cy="7" r="2" fill="#d4af37"/><circle cx="130" cy="7" r="2" fill="#d4af37"/>
-    </svg>
-
-    <img class="title-img" src="assets/title.png" alt="دعوة عامة">
-
-    <div class="banner">بقلوب يملؤها الفرح والسرور</div>
-    <p class="line">نتشرف عائلة</p>
-    <div class="banner">زرفون يحيى ابن الحاج عبد الله .</div>
-    <p class="line small">بدعوتكم لحضور حفل زفاف ابنهم</p>
-
-    <img class="name-img" src="assets/name.png" alt="عبد الله">
-
-    <p class="line">وذلك يوم السبت</p>
-
-    <div class="date-box">
-      <div class="m">أفريل<br>2027</div>
-      <div class="d">24</div>
-      <img src="assets/cal-icon.png" alt="التاريخ">
-    </div>
-
-    <div class="banner">بعد صلاة المغرب</div>
-
-    <div class="countdown" id="countdown">
-      <div class="cd"><b id="cd-d">--</b><span>الأيام</span></div>
-      <div class="cd"><b id="cd-h">--</b><span>الساعات</span></div>
-      <div class="cd"><b id="cd-m">--</b><span>الدقائق</span></div>
-      <div class="cd"><b id="cd-s">--</b><span>الثواني</span></div>
-    </div>
-
-    <div class="loc">
-      <p>مركب شيخ طفيش ،<br>العاليا – الجزائر</p>
-      <img src="assets/pin-icon.png" alt="الموقع">
-    </div>
-
-    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B1%D9%83%D8%A8+%D8%B4%D9%8A%D8%AE+%D8%B7%D9%81%D9%8A%D8%B4+%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%D8%A7+%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1" target="_blank" rel="noopener">
-      <img src="assets/gpin.png" alt="">
-      عرض الموقع على خرائط Google
-      <span style="font-weight:900">›</span>
-    </a>
-
-    <p class="thanks">حضوركم يشرفنا ويزيد أفراحنا بهجة وسروراً ونسأل الله أن يديم المحبة والمودة بين الجميع</p>
-
-    <div class="footer">
-      ولكم خالص الشكر والتقدير<br>
-      <b>عائلة زرفون</b>
-    </div>
-  </div>
-</div>
-
-<script>
-  // العد التنازلي إلى يوم السبت 24 أفريل 2027 - بعد صلاة المغرب (19:00)
-  const target = new Date(2027, 3, 24, 19, 0, 0).getTime();
-  const pad = n => String(n).padStart(2, '0');
-  function tick(){
-    const diff = target - Date.now();
-    if (diff <= 0){
-      document.getElementById('countdown').innerHTML =
-        '<div class="cd" style="min-width:220px"><b>بارك الله للعروسين</b><span>تمت الفرحة بحمد الله</span></div>';
-      return;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دعوة عامة - حفل زفاف عبد الله</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --crimson: #7a0c12;
+      --crimson-dark: #4f0509;
+      --gold-light: #fff3b0;
+      --gold: #d4a437;
+      --gold-dark: #8d6314;
+      --cream: #fdf8ea;
+      --ink: #1b1512;
     }
-    const d = Math.floor(diff / 864e5),
-          h = Math.floor(diff % 864e5 / 36e5),
-          m = Math.floor(diff % 36e5 / 6e4),
-          s = Math.floor(diff % 6e4 / 1e3);
-    document.getElementById('cd-d').textContent = pad(d);
-    document.getElementById('cd-h').textContent = pad(h);
-    document.getElementById('cd-m').textContent = pad(m);
-    document.getElementById('cd-s').textContent = pad(s);
-  }
-  tick(); setInterval(tick, 1000);
-</script>
 
-</body>
-</html>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 224, 130, 0.25), transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(122, 12, 18, 0.2), transparent 50%),
+        #2b1d0e;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      border-radius: 26px;
+      padding: 18px;
+      background: linear-gradient(145deg, #fff0b8, #d4a437 35%, #7b5211 70%, #f7d774);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    .card-inner {
+      position: relative;
+      border-radius: 20px;
+      padding: 24px 18px 28px;
+      background:
+        radial-gradient(circle at 20% 12%, rgba(255, 236, 179, 0.85), transparent 36%),
+        radial-gradient(circle at 85% 22%, rgba(255, 213, 102, 0.45), transparent 32%),
+        linear-gradient(180deg, #fffdf6 0%, #f9f0d5 55%, #f2e2b8 100%);
+      border: 3px solid var(--gold-dark);
+      overflow: hidden;
+    }
+
+    /* زخارف أركان ذهبية بسيطة */
+    .corner {
+      position: absolute;
+      width: 78px;
+      height: 78px;
+      border: 4px solid var(--gold);
+      pointer-events: none;
+      opacity: 0.85;
+    }
+    .corner.tl { top: 8px; right: 8px; border-left: none; border-bottom: none; border-top-right-radius: 22px; }
+    .corner.tr { top: 8px; left: 8px; border-right: none; border-bottom: none; border-top-left-radius: 22px; }
+    .corner.bl { bottom: 8px; right: 8px; border-left: none; border-top: none; border-bottom-right-radius: 22px; }
+    .corner.br { bottom: 8px; left: 8px; border-right: none; border-top: none; border-bottom-left-radius: 22px; }
+
+    .ribbon {
+      display: inline-block;
+      background: linear-gradient(180deg, var(--crimson), var(--crimson-dark));
+      color: var(--gold-light);
+      border: 2.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 6px 24px;
+      font-weight: 800;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .center { text-align: center; }
+
+    .basmala {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.1rem, 3.8vw, 1.5rem);
+      margin-bottom: 10px;
+    }
+
+    .ayah {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.05rem, 3.6vw, 1.38rem);
+      color: var(--ink);
+      line-height: 1.7;
+      margin: 6px 0 12px;
+    }
+
+    .main-title {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: clamp(3rem, 12vw, 4.6rem);
+      line-height: 1.1;
+      color: var(--crimson);
+      text-shadow:
+        0 3px 0 var(--gold-light),
+        0 6px 14px rgba(122, 12, 18, 0.35);
+      margin: 6px 0 16px;
+    }
+
+    .intro-line {
+      font-size: clamp(1.05rem, 3.6vw, 1.35rem);
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 10px;
+    }
+
+    .name-banner {
+      margin: 10px auto 12px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--crimson), var(--crimson-dark));
+      border: 3px solid var(--gold);
+      color: #fff;
+      font-size: clamp(1.2rem, 4.5vw, 1.75rem);
+      font-weight: 900;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .groom-box {
+      margin: 10px auto 12px;
+      padding: 6px 26px;
+      border-radius: 999px;
+      background: var(--cream);
+      border: 3px solid var(--gold);
+      color: var(--crimson);
+      font-family: 'Aref Ruqaa', serif;
+      font-size: clamp(2.1rem, 8vw, 3.1rem);
+      line-height: 1.2;
+      box-shadow: inset 0 0 0 2px rgba(141, 99, 20, 0.35);
+    }
+
+    .date-row {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr 0.75fr;
+      gap: 8px;
+      align-items: stretch;
+      margin: 10px 0;
+    }
+
+    .date-cell {
+      background: var(--cream);
+      border: 2.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 6px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: var(--crimson);
+      font-weight: 900;
+    }
+
+    .date-cell .month { font-size: 1rem; line-height: 1.15; }
+    .date
